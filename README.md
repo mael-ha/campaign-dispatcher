@@ -74,7 +74,7 @@ ActionCable uses Redis in development (not the default `async` adapter) because 
 
 ## Future Improvements
 
-With more time, I would add:
+With more time, I would add (three of these — Recipient Lists, Analytics, and Settings — are already surfaced as "coming soon" tabs in the sidebar navigation):
 
 - **Contact lists / templates**: Save recipient lists for reuse across campaigns, with a `Contact` model separate from `Recipient` (delivery tracking record) for proper normalization
 - **Database-level idempotency**: Use `UPDATE ... WHERE status = 'queued' RETURNING *` for production-grade concurrency safety instead of the Ruby-level guard
@@ -86,6 +86,7 @@ With more time, I would add:
 - **Analytics dashboard**: Delivery rates, failure analysis, campaign comparison
 - **Campaign cloning**: Duplicate a completed campaign to re-target the same recipients
 - **Pagination**: Paginate recipients table for campaigns with 100+ recipients using Pagy
+- **Settings page**: Provider API key management, notification preferences, and default campaign configuration
 - **Mobile-responsive sidebar**: Add a hamburger toggle via Stimulus for the sidebar on mobile viewports, with slide-in animation and overlay
 - **Campaign dashboard metrics**: Replace the progress section on the show page with a grid of metric cards (Total, Sent, Failed, Success Rate) for a more dashboard-like feel
 - **Inline error messages**: Show delivery failure reasons directly in the recipients table as an expandable row or secondary column, rather than tooltip-only
