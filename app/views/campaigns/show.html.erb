@@ -1,0 +1,33 @@
+<% content_for(:page_title) { @campaign.title } %>
+
+<%= turbo_stream_from @campaign %>
+
+<div class="space-y-6">
+  <div class="flex items-center justify-between">
+    <nav class="text-sm text-gray-500">
+      <%= link_to "Campaigns", campaigns_path, class: "hover:text-indigo-600" %> &rarr; <span class="text-gray-900"><%= @campaign.title %></span>
+    </nav>
+    <%= render "campaigns/actions", campaign: @campaign %>
+  </div>
+
+  <%= render "campaigns/progress", campaign: @campaign %>
+
+  <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+    <div class="px-6 py-4 border-b border-gray-200">
+      <h2 class="text-sm font-semibold text-gray-900">Recipients</h2>
+    </div>
+    <table class="min-w-full divide-y divide-gray-200">
+      <thead class="bg-gray-50">
+        <tr>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Delivered</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200" id="recipients_list">
+        <%= render partial: "recipients/recipient", collection: @campaign.recipients.ordered, as: :recipient %>
+      </tbody>
+    </table>
+  </div>
+</div>

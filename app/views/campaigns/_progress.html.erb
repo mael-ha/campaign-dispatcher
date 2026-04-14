@@ -1,0 +1,36 @@
+<div id="campaign_<%= campaign.id %>_progress" class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+  <div class="flex items-center justify-between mb-3">
+    <div>
+      <p class="text-sm font-medium text-gray-700">Dispatch Progress</p>
+      <p class="text-2xl font-bold text-gray-900 mt-1">
+        <%= campaign.processed_count %> <span class="text-base font-normal text-gray-500">of <%= campaign.total_count %></span>
+      </p>
+    </div>
+    <div class="text-right">
+      <% if campaign.sent_count > 0 %>
+        <p class="text-sm text-green-600 font-medium"><%= campaign.sent_count %> sent</p>
+      <% end %>
+      <% if campaign.failed_count > 0 %>
+        <p class="text-sm text-red-600 font-medium"><%= campaign.failed_count %> failed</p>
+      <% end %>
+      <% if campaign.pending? %>
+        <p class="text-sm text-gray-500">Ready to dispatch</p>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="w-full bg-gray-100 rounded-full h-2.5 overflow-hidden">
+    <div class="h-full rounded-full transition-all duration-500 ease-out <%= progress_bar_color(campaign) %>"
+         style="width: <%= campaign.progress_percentage %>%"></div>
+  </div>
+
+  <% if campaign.dispatched_at %>
+    <p class="mt-3 text-sm text-gray-500">
+      <% if campaign.completed? && campaign.completed_at %>
+        Completed <%= time_ago_in_words(campaign.completed_at) %> ago
+      <% elsif campaign.processing? %>
+        Dispatched <%= time_ago_in_words(campaign.dispatched_at) %> ago
+      <% end %>
+    </p>
+  <% end %>
+</div>

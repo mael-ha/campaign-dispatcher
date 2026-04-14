@@ -1,0 +1,10 @@
+<%= turbo_frame_tag "new_campaign", class: "block" do %>
+  <div class="flex justify-end">
+    <%= link_to new_campaign_path, class: "inline-flex items-center gap-2 px-4 py-2 border border-transparent text-sm font-medium rounded-lg shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 transition-colors", data: { turbo_frame: "new_campaign" } do %>
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+      </svg>
+      New Campaign
+    <% end %>
+  </div>
+<% end %>

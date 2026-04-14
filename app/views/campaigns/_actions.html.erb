@@ -1,0 +1,25 @@
+<div id="campaign_<%= campaign.id %>_actions" class="flex items-center gap-3">
+  <% if campaign.dispatchable? %>
+    <%= button_to "Dispatch", start_dispatch_campaign_path(campaign), method: :post,
+      class: "inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 transition-colors cursor-pointer",
+      data: { turbo_submits_with: "Dispatching...", turbo_confirm: "Start dispatching to #{campaign.total_count} recipients?" } %>
+  <% end %>
+
+  <% if (campaign.completed? || campaign.failed?) && campaign.failed_count > 0 %>
+    <%= button_to "Retry Failed (#{campaign.failed_count})", retry_failed_campaign_path(campaign), method: :post,
+      class: "inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg shadow-sm text-white bg-orange-600 hover:bg-orange-700 transition-colors cursor-pointer",
+      data: { turbo_submits_with: "Retrying..." } %>
+  <% end %>
+
+  <% if campaign.processing? %>
+    <span class="inline-flex items-center text-sm text-yellow-700">
+      <svg class="animate-spin mr-2 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+      </svg>
+      Dispatching...
+    </span>
+  <% end %>
+
+  <%= render "campaigns/status_badge", campaign: campaign %>
+</div>

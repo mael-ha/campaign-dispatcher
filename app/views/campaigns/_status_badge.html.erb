@@ -1,0 +1,17 @@
+<%
+  badge_classes = case campaign.status
+  when "pending"    then "bg-gray-100 text-gray-700"
+  when "processing" then "bg-yellow-100 text-yellow-800"
+  when "completed"  then "bg-green-100 text-green-700"
+  when "failed"     then "bg-red-100 text-red-700"
+  end
+%>
+<span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium <%= badge_classes %>">
+  <% if campaign.processing? %>
+    <span class="relative mr-1.5 flex h-2 w-2">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-yellow-400 opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-2 w-2 bg-yellow-500"></span>
+    </span>
+  <% end %>
+  <%= campaign.status.capitalize %>
+</span>
