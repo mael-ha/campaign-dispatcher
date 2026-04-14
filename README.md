@@ -25,7 +25,7 @@ rails db:create db:migrate db:seed
 bin/dev
 ```
 
-This starts Rails (port 3000), Sidekiq, and the Tailwind CSS watcher via Foreman.
+This starts Rails (port 3000), Sidekiq, and the Tailwind CSS watcher via Foreman. Visit [http://localhost:3000](http://localhost:3000) to open the app.
 
 Alternatively, run each process manually:
 
